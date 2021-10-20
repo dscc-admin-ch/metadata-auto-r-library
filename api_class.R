@@ -101,23 +101,3 @@ api_class <- setRefClass(
     }
   )
 )
-
-
-api_call <- api_class(
-  api_type = "codelist", 
-  export_format = "SDMX-ML", 
-  parameters = "level=1&annotations=true&additionalProp2=string&language=fr",
-  id = "CL_NOGA_SECTION"
-)
-api_call$api_url
-api_call$get_response()
-
-api_call <- api_class(
-  api_type = "nomenclature_one_level", 
-  export_format = "CSV", 
-  parameters = "level=1&annotations=true&additionalProp2=string&language=fr",
-  id = "HCL_CH_ISCO_19_PROF"
-)
-api_call$api_url
-api_call$get_response()
-

@@ -9,7 +9,7 @@ get_codelist <- function(
   export_format="SDMX-ML", 
   version_format=2.1, 
   annotations=FALSE
-  ) {
+){
   api <- api_class(
     api_type = "codelist",
     export_format = export_format,
@@ -77,7 +77,12 @@ get_data_structure(identifier='HCL_NOGA', language='it')
 
 
 
-get_nomenclature_path_nodes <- function(identifier, path='.', filters='', language='en'){
+get_nomenclature_path_nodes <- function(
+  identifier, 
+  path='.',
+  filters='', 
+  language='en'
+){
   api <- api_class(
     api_type = "nomenclature_path_nodes",
     id = identifier, 
@@ -95,7 +100,74 @@ get_nomenclature_path_nodes(identifier='HCL_CH_ISCO_19_PROF', path='.', filters=
 
 
 
+get_nomenclature_one_level<- function(
+  identifier, 
+  filters, 
+  level_number=1, 
+  language='en', 
+  annotations=FALSE
+){
+  parameters = glue("language={language}&level={level_number}&annotations={tolower(annotations)}&{stringify(filters)}")
+  print(parameters)
+  api <- api_class(
+    api_type = "nomenclature_one_level",
+    id = identifier, 
+    parameters = parameters,
+    export_format= "CSV"
+  )
+  api$get_response()
+}
+get_nomenclature_one_level(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_number=2)
 
 
+
+get_nomenclature_multiple_levels <- function(
+  identifier, 
+  filters, 
+  level_from=1, 
+  level_to=2,
+  language='en', 
+  annotations=FALSE
+){
+  parameters = glue("language={language}&levelFrom={level_from}&levelTo={level_to}&annotations={tolower(annotations)}&{stringify(filters)}")
+  api <- api_class(
+    api_type = "nomenclature_multiple_levels",
+    id = identifier, 
+    parameters = parameters,
+    export_format= "CSV"
+  )
+  api$get_response()
+  ###############################################################
+  # TODO: post processing in R
+  ###############################################################
+}
+get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_from=2, level_to=5)
+
+
+
+query_nomenclature <- function(
+  identifier, 
+  query,
+  page_number,
+  page_size,
+  filters,
+  language='en'
+){
+  parameters = glue("query={URLencode(query)}&page={page_number}&pageSize={page_size}&language={language}&{stringify(filters)}")
+  api <- api_class(
+    api_type = "nomenclature_search",
+    id = identifier, 
+    parameters = parameters
+  )
+  api$get_response()
+}
+query_nomenclature(identifier='HCL_CH_ISCO_19_PROF', query='SELECT *', page_number=5, page_size=2, filters=my_filters)
+
+
+
+
+###############################################################
+########################## dcat APIs ##########################
+###############################################################
 
 

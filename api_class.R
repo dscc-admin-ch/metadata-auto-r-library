@@ -2,7 +2,7 @@ library(hash)
 library(methods)
 library(glue)
 
-api <- setRefClass(
+api_class <- setRefClass(
   "Api", 
   
   fields = list(
@@ -18,10 +18,41 @@ api <- setRefClass(
   ),
   
   methods = list(
-    api_call = function(){
+    initialize = function(
+      ..., 
+      export_format = "JSON", 
+      root_url = BASE_URL, 
+      parameters = "", 
+      id = "", 
+      language = "en", 
+      version_format=2.1, 
+      path = "."
+    ){
+      callSuper(
+        ..., 
+        export_format = export_format, 
+        root_url = root_url, 
+        parameters = parameters, 
+        id = id, 
+        language = language, 
+        version_format=version_format, 
+        path = path
+      )
+      get_url()
+    },
+    
+    get_response = function(){
       request_function <- REQUEST_FUNCTION_MAPPING[[export_format]]
-      request_function(f("{root_url}/api/{api_url}"))
+      print(request_function)
+      if(parameters==""){
+        url = glue("{root_url}/api/{api_url}")
+      } else {
+        url = glue("{root_url}/api/{api_url}?{parameters}")
+      }
+      print(url)
+      request_function(url)
     }, 
+    
     get_url = function() {
       url_mapping <- hash(
         # i14y
@@ -72,33 +103,21 @@ api <- setRefClass(
 )
 
 
-api_call <- api(
+api_call <- api_class(
+  api_type = "codelist", 
+  export_format = "SDMX-ML", 
+  parameters = "level=1&annotations=true&additionalProp2=string&language=fr",
+  id = "CL_NOGA_SECTION"
+)
+api_call$api_url
+api_call$get_response()
+
+api_call <- api_class(
   api_type = "nomenclature_one_level", 
   export_format = "CSV", 
-  root_url = BASE_URL,
-  parameters = "CL_NOGA_SECTION",
-  id = "CL_NOGA_SECTION",
-  language = "fr",
-  version_format=2.1,
-  path = "."
+  parameters = "level=1&annotations=true&additionalProp2=string&language=fr",
+  id = "HCL_CH_ISCO_19_PROF"
 )
-
-api_call$get_url()
 api_call$api_url
+api_call$get_response()
 
-name <- "Fred"
-age <- 50
-anniversary <- as.Date("1991-10-12")
-glue('My name is {name},',
-     'my age next year is {age + 1},',
-     'my anniversary is {format(anniversary, "%A, %B %d, %Y")}.')
-
-
-url_mapping <- hash(
-  # blablah
-  'codelist'= 
-    glue('CodeLists/{name}'),
-  'content_configuration' = 
-    glue('ContentConfigurations')
-)
-url_mapping[['codelist']]

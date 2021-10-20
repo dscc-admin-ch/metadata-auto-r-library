@@ -1,2 +1,2 @@
-install.packages(c("httr", "jsonlite"))
+install.packages(c("httr", "jsonlite", "glue", "hash"))
 devtools::install_github("opensdmx/rsdmx")

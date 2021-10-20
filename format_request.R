@@ -17,10 +17,12 @@ csv_request <- function(url) {
 }
 
 REQUEST_FUNCTION_MAPPING <- hash(
-  "sdmx" = sdmx_request,
-  "json" = json_request,
-  "csv" = csv_request
+  "SDMX" = sdmx_request,
+  "JSON" = json_request,
+  "CSV" = csv_request
 ) 
+
+
 
 
 json <- fromJSON(rawToChar(GET("https://www.i14y.admin.ch/api/ContentConfigurations")$content))

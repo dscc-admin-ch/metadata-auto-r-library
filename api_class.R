@@ -62,12 +62,12 @@ api_class <- setRefClass(
           glue('ContentConfigurations'),
         'content_configuration_identifier' =
           glue('ContentConfigurations/{id}'),
+        'dcat_data_structure' =
+          glue('DataStructures/{id}/{language}'),
         'dcat_dataset_description' =
           glue('Datasets/{id}/{language}/description'),
         'dcat_dataset_information' =
           glue('Datasets/{id}/{language}/distributions'),
-        'data_structure' =
-          glue('DataStructures/{id}/{language}'),
         'nomenclature_path_nodes' =
           glue('Nomenclatures/Childnodes/{id}/{language}/{path}'),
         'nomenclature_one_level' =

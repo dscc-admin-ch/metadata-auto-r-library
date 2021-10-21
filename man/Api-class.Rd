@@ -13,19 +13,19 @@ Api class to make appropriate request based on parameters
 \describe{
 \item{\code{api_type}}{character. The name of the api to call (see url_mapping)}
 
-\item{\code{export_format}}{character. The export's format
-Available are CSV, XLSX, SDMX-ML and SDMX-JSON}
+\item{\code{export_format}}{character (default = "JSON"). The export's format
+Available are CSV, XLSX, SDMX-ML and JSON}
 
-\item{\code{root_url}}{character. Root url to call (for i14y or dcat)}
+\item{\code{root_url}}{character (default = "BASE_URL"). Root url to call (for i14y or dcat)}
 
 \item{\code{parameters}}{character. Additional request parameters}
 
 \item{\code{id}}{character. The identifier or id of the request's object}
 
-\item{\code{language}}{character. The language of the response data.
+\item{\code{language}}{character (default = "en"). The language of the response data.
 Available are 'fr', 'de', 'it', 'en'}
 
-\item{\code{version_format}}{numeric. The export format's version
+\item{\code{version_format}}{numeric (default = 2.1). The export format's version
 (2.0 or 2.1 when format is SDMX-ML) 
 (for 'codelist')}
 

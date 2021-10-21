@@ -2,3 +2,13 @@ Package: fso_metadata
 Type: Package
 Title: Metadata Auto R
 Version: 0.0.0.1
+Authors@R: person("Pauline", "Maury Laribiere", email = "pauline.maury-laribiere@bfs.admin.ch", role = c("aut", "cre"))
+Depends: R (>= 3.1.0)
+License: What license is it under?
+LazyData: true
+Imports:
+  glue, 
+  hash,
+  httr, 
+  jsonlite,
+RoxygenNote: 7.1.1

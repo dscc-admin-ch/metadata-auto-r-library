@@ -39,7 +39,8 @@ get_identifier_content(identifier='HCL_CH_ISCO_19_PROF')
 ## Dataset
 
 ```{r , echo=FALSE}
-get_dataset_description(identifier='HCL_NOGA', language='de')
+res <- get_dataset_description(identifier='HCL_NOGA', language='de')
+res
 ```
 
 ```{r , echo=FALSE}
@@ -54,7 +55,7 @@ get_data_structure(identifier='HCL_NOGA', language='it')
 
 ## Nomenclature
 ```{r , echo=FALSE}
-my_filters <- hash(
+my_filters <- hash::hash(
   'prop1'= list("string"),
   'prop2' = list("string", "string2")
 )

@@ -15,6 +15,8 @@
 #' @field path character. The path leading to the nodes 
 #' (for 'nomenclature_search')
 #' @field api_url character. The url to make the request to.
+#' 
+#' @importFrom methods new
 #'
 #' @examples
 #' api <- api_class(api_type = "codelist", id = "CL_NOGA_SECTION")

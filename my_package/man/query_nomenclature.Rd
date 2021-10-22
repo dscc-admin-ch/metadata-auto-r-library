@@ -34,5 +34,6 @@ the query result
 Search query within a nomenclature
 }
 \examples{
-query_nomenclature(identifier='HCL_CH_ISCO_19_PROF', query='SELECT *', page_number=5, page_size=2, filters=my_filters)
+query_nomenclature(identifier='HCL_CH_ISCO_19_PROF', query='SELECT *', 
+                   page_number=5, page_size=2, filters=my_filters)
 }

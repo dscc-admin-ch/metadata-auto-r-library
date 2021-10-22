@@ -35,5 +35,6 @@ from `level_from` to `level_to` codes
 Get multiple levels of a nomenclature (from `level_from` to `level_to`)
 }
 \examples{
-get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_from=2, level_to=5)
+get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', 
+                                 filters=my_filters, level_from=2, level_to=5)
 }

@@ -28,5 +28,6 @@ nodes and their metadata
 Get the nodes of a path within a nomenclature
 }
 \examples{
-get_nomenclature_path_nodes(identifier='HCL_CH_ISCO_19_PROF', path='.', filters=my_filters)
+get_nomenclature_path_nodes(identifier='HCL_CH_ISCO_19_PROF', path='.', 
+                            filters=my_filters)
 }

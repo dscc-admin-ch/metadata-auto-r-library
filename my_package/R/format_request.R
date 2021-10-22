@@ -20,6 +20,7 @@ json_request <- function(url) {
 #' API query for CSV output
 #'
 #' @param url url to query
+#' @importFrom utils read.csv
 #'
 #' @return dataframe response
 csv_request <- function(url) {

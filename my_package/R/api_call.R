@@ -142,7 +142,8 @@ get_data_structure <- function(identifier, language = "en") {
 #' @export
 #'
 #' @examples
-#' get_nomenclature_path_nodes(identifier='HCL_CH_ISCO_19_PROF', path='.', filters=my_filters)
+#' get_nomenclature_path_nodes(identifier='HCL_CH_ISCO_19_PROF', path='.', 
+#'                             filters=my_filters)
 get_nomenclature_path_nodes <- function(identifier,
                                         path = ".",
                                         filters = "",
@@ -203,9 +204,10 @@ get_nomenclature_one_level <- function(identifier,
 #' @return dataframe columns
 #' from `level_from` to `level_to` codes
 #' @export
-#'
+#' 
 #' @examples
-#' get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_from=2, level_to=5)
+#' get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', 
+#'                                  filters=my_filters, level_from=2, level_to=5)
 get_nomenclature_multiple_levels <- function(identifier,
                                              filters,
                                              level_from = 1,
@@ -250,7 +252,8 @@ get_nomenclature_multiple_levels <- function(identifier,
 #' @export
 #'
 #' @examples
-#' query_nomenclature(identifier='HCL_CH_ISCO_19_PROF', query='SELECT *', page_number=5, page_size=2, filters=my_filters)
+#' query_nomenclature(identifier='HCL_CH_ISCO_19_PROF', query='SELECT *', 
+#'                    page_number=5, page_size=2, filters=my_filters)
 query_nomenclature <- function(identifier,
                                query,
                                page_number,

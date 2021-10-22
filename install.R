@@ -10,3 +10,7 @@ library(httr)
 library(jsonlite)
 library(rsdmx)
 
+
+pkgload::load_all()
+devtools::check('my_package')
+devtools::document()

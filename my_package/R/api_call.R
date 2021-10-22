@@ -1,7 +1,3 @@
-###############################################################
-########################## i14y APIs ##########################
-###############################################################
-
 #' Get a codelist based on an identifier
 #'
 #' @param identifier  the codelist's identifier
@@ -13,9 +9,6 @@
 #'
 #' @return response based on the export format
 #' @export
-#'
-#' @examples
-#' get_codelist(identifier='CL_NOGA_SECTION')
 get_codelist <- function(identifier,
                          export_format = "SDMX-ML",
                          version_format = 2.1,
@@ -38,9 +31,6 @@ get_codelist <- function(identifier,
 #'
 #' @return data structure
 #' @export
-#'
-#' @examples
-#' get_data_structure(identifier='HCL_NOGA', language='it')
 get_data_structure <- function(identifier, language = "en") {
   api <- api_class(
     api_type = "dcat_data_structure",
@@ -63,9 +53,6 @@ get_data_structure <- function(identifier, language = "en") {
 #' @return dataframe with 3 columns
 #' (Code, Parent and Name in the selected language)
 #' @export
-#'
-#' @examples
-#' get_nomenclature_one_level(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_number=2)
 get_nomenclature_one_level <- function(identifier,
                                        filters,
                                        level_number = 1,
@@ -96,10 +83,6 @@ get_nomenclature_one_level <- function(identifier,
 #' @return dataframe columns
 #' from `level_from` to `level_to` codes
 #' @export
-#' 
-#' @examples
-#' get_nomenclature_multiple_levels(identifier='HCL_CH_ISCO_19_PROF', 
-#'                                  filters=my_filters, level_from=2, level_to=5)
 get_nomenclature_multiple_levels <- function(identifier,
                                              filters,
                                              level_from = 1,
@@ -114,17 +97,4 @@ get_nomenclature_multiple_levels <- function(identifier,
     export_format = "CSV"
   )
   res <- api$get_response()
-  
-  # Post-processing
-  # fill sub groups rows with parent group's values (instead of NA)
-  nb_col <- level_to - level_from + 1
-  group_columns <- names(res)[1:nb_col]
-
-  res[[group_columns[[1]]]] <- data.table::nafill(res[[group_columns[[1]]]], type="locf")
-  res[group_columns[2:(level_to - level_from + 1)]] <- res %>% 
-    group_by(group_columns[1]) %>% 
-    subset(select=group_columns[2:(level_to - level_from + 1)]) %>% 
-    data.table::nafill(type="locf")
-  
-  res
 }

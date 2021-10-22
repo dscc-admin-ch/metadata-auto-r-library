@@ -14,10 +14,6 @@
 #' @field api_url character. The url to make the request to.
 #' 
 #' @importFrom methods new
-#'
-#' @examples
-#' api <- api_class(api_type = "codelist", id = "CL_NOGA_SECTION")
-#' api <- api_class(api_type = "content_configuration")
 api_class <- setRefClass(
   "Api",
   fields = list(

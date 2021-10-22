@@ -18,6 +18,3 @@ data structure
 \description{
 Get the data structure
 }
-\examples{
-get_data_structure(identifier='HCL_NOGA', language='it')
-}

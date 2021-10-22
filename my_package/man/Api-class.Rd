@@ -31,7 +31,3 @@ Available are 'fr', 'de', 'it', 'en'}
 }}
 
 
-\examples{
-api <- api_class(api_type = "codelist", id = "CL_NOGA_SECTION")
-api <- api_class(api_type = "content_configuration")
-}

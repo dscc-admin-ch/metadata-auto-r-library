@@ -31,6 +31,3 @@ dataframe with 3 columns
 \description{
 Get one level of a nomenclature
 }
-\examples{
-get_nomenclature_one_level(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_number=2)
-}

@@ -28,6 +28,3 @@ response based on the export format
 \description{
 Get a codelist based on an identifier
 }
-\examples{
-get_codelist(identifier='CL_NOGA_SECTION')
-}

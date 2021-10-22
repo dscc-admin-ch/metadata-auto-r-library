@@ -36,13 +36,12 @@ REQUEST_FUNCTION_MAPPING <- hash::hash(
 
 
 #' Transform a hash object into a string of parameters
+#' hash::hash("a" = list("1"), "b" = list("2", "3"))
+#' becomes "a=1&b=2&b=3"
 #'
 #' @param filters hash object
 #'
 #' @return formatted string of parameters
-#' @examples
-#' filters <- hash::hash("a" = list("1"), "b" = list("2", "3"))
-#' hash_to_string(filters) -> "a=1&b=2&b=3"
 hash_to_string <- function(filters) {
   string <- ""
   for (prop in ls(filters)) {

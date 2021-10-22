@@ -2,7 +2,9 @@
 % Please edit documentation in R/format_request.R
 \name{hash_to_string}
 \alias{hash_to_string}
-\title{Transform a hash object into a string of parameters}
+\title{Transform a hash object into a string of parameters
+hash::hash("a" = list("1"), "b" = list("2", "3"))
+becomes "a=1&b=2&b=3"}
 \usage{
 hash_to_string(filters)
 }
@@ -14,8 +16,6 @@ formatted string of parameters
 }
 \description{
 Transform a hash object into a string of parameters
-}
-\examples{
-filters <- hash::hash("a" = list("1"), "b" = list("2", "3"))
-hash_to_string(filters) -> "a=1&b=2&b=3"
+hash::hash("a" = list("1"), "b" = list("2", "3"))
+becomes "a=1&b=2&b=3"
 }

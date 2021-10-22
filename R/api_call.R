@@ -23,7 +23,7 @@ get_codelist <- function(identifier,
   api <- api_class(
     api_type = "codelist",
     export_format = export_format,
-    parameters = glue("annotations={tolower(annotations)}"),
+    parameters = glue::glue("annotations={tolower(annotations)}"),
     id = identifier
   )
   api$get_response()
@@ -225,12 +225,11 @@ get_nomenclature_multiple_levels <- function(identifier,
   # fill sub groups rows with parent group's values (instead of NA)
   nb_col <- level_to - level_from + 1
   group_columns <- names(res)[1:nb_col]
-  
+
   res[[group_columns[[1]]]] <- data.table::nafill(res[[group_columns[[1]]]], type="locf")
-  
-  res[group_columns[(level_from + 1):level_to]] <- res %>% 
-    group_by(group_columns[[level_from]]) %>% 
-    subset(select=group_columns[(level_from + 1):level_to]) %>% 
+  res[group_columns[2:(level_to - level_from + 1)]] <- res %>% 
+    group_by(group_columns[1]) %>% 
+    subset(select=group_columns[2:(level_to - level_from + 1)]) %>% 
     data.table::nafill(type="locf")
   
   res

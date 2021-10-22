@@ -11,11 +11,17 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Installation
 
-To install the library: # source stuff
+You can install the library with
 
-```{r cars}
-summary(cars)
+```{r install}
+install.packages("fso_metadata")
 ```
+
+then at the beginning of your R script, you will need to 
+```{r library}
+library("fso_metadata")
+```
+
 
 # Available everywhere with the interoperability plateform (i14y)
 

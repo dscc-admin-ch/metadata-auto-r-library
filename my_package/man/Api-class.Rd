@@ -16,8 +16,6 @@ Api class to make appropriate request based on parameters
 \item{\code{export_format}}{character (default = "JSON"). The export's format
 Available are CSV, XLSX, SDMX-ML and JSON}
 
-\item{\code{root_url}}{character (default = "BASE_URL"). Root url to call (for i14y or dcat)}
-
 \item{\code{parameters}}{character. Additional request parameters}
 
 \item{\code{id}}{character. The identifier or id of the request's object}
@@ -28,9 +26,6 @@ Available are 'fr', 'de', 'it', 'en'}
 \item{\code{version_format}}{numeric (default = 2.1). The export format's version
 (2.0 or 2.1 when format is SDMX-ML) 
 (for 'codelist')}
-
-\item{\code{path}}{character. The path leading to the nodes 
-(for 'nomenclature_search')}
 
 \item{\code{api_url}}{character. The url to make the request to.}
 }}

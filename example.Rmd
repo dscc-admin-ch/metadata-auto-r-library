@@ -14,12 +14,12 @@ knitr::opts_chunk$set(echo = TRUE)
 You can install the library with
 
 ```{r install}
-install.packages("fso_metadata")
+install.packages("fso.metadata")
 ```
 
 then at the beginning of your R script, you will need to 
 ```{r library}
-library("fso_metadata")
+library("fso.metadata")
 ```
 
 
@@ -41,8 +41,8 @@ get_data_structure(identifier='HCL_NOGA', language='it')
 ## Nomenclature
 ```{r , echo=FALSE}
 my_filters <- hash::hash(
-  'prop1'= list("string"),
-  'prop2' = list("string", "string2")
+  'AF_ACTIVE'= list("0"),
+  'AFC_ISCO_REDUCED_LIST' = list("1")
 )
 ```
 

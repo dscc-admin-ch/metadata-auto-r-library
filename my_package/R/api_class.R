@@ -23,7 +23,6 @@ api_class <- setRefClass(
     id = "character",
     language = "character",
     version_format = "numeric",
-    path = "character",
     api_url = "character"
   ),
   methods = list(
@@ -32,8 +31,7 @@ api_class <- setRefClass(
                           parameters = "",
                           id = "",
                           language = "en",
-                          version_format = 2.1,
-                          path = ".") {
+                          version_format = 2.1) {
       callSuper(
         ...,
         export_format = export_format,
@@ -41,9 +39,8 @@ api_class <- setRefClass(
         id = id,
         language = language,
         version_format = version_format,
-        path = path
       )
-      get_url()
+      get_url(id, export_format, version_format, language)
     },
     get_response = function() {
       request_function <- REQUEST_FUNCTION_MAPPING[[export_format]]
@@ -54,9 +51,8 @@ api_class <- setRefClass(
       }
       request_function(url)
     },
-    get_url = function() {
+    get_url = function(id, export_format, version_format, language) {
       url_mapping <- hash::hash(
-        # i14y
         "codelist" =
           glue::glue("CodeLists/{id}/exports/{export_format}/{version_format}"),
         "dcat_data_structure" =

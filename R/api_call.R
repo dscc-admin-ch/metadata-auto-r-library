@@ -151,7 +151,7 @@ get_nomenclature_path_nodes <- function(identifier,
     api_type = "nomenclature_path_nodes",
     id = identifier,
     path = path,
-    parameters = stringify(filters),
+    parameters = hash_to_string(filters),
     language = language
   )
   api$get_response()
@@ -178,7 +178,7 @@ get_nomenclature_one_level <- function(identifier,
                                        level_number = 1,
                                        language = "en",
                                        annotations = FALSE) {
-  parameters <- glue::glue("language={language}&level={level_number}&annotations={tolower(annotations)}&{stringify(filters)}")
+  parameters <- glue::glue("language={language}&level={level_number}&annotations={tolower(annotations)}&{hash_to_string(filters)}")
   print(parameters)
   api <- api_class(
     api_type = "nomenclature_one_level",
@@ -212,17 +212,28 @@ get_nomenclature_multiple_levels <- function(identifier,
                                              level_to = 2,
                                              language = "en",
                                              annotations = FALSE) {
-  parameters <- glue::glue("language={language}&levelFrom={level_from}&levelTo={level_to}&annotations={tolower(annotations)}&{stringify(filters)}")
+  parameters <- glue::glue("language={language}&levelFrom={level_from}&levelTo={level_to}&annotations={tolower(annotations)}&{hash_to_string(filters)}")
   api <- api_class(
     api_type = "nomenclature_multiple_levels",
     id = identifier,
     parameters = parameters,
     export_format = "CSV"
   )
-  api$get_response()
-  ###############################################################
-  # TODO: post processing in R
-  ###############################################################
+  res <- api$get_response()
+  
+  # Post-processing
+  # fill sub groups rows with parent group's values (instead of NA)
+  nb_col <- level_to - level_from + 1
+  group_columns <- names(res)[1:nb_col]
+  
+  res[[group_columns[[1]]]] <- data.table::nafill(res[[group_columns[[1]]]], type="locf")
+  
+  res[group_columns[(level_from + 1):level_to]] <- res %>% 
+    group_by(group_columns[[level_from]]) %>% 
+    subset(select=group_columns[(level_from + 1):level_to]) %>% 
+    data.table::nafill(type="locf")
+  
+  res
 }
 
 
@@ -247,7 +258,7 @@ query_nomenclature <- function(identifier,
                                page_size,
                                filters,
                                language = "en") {
-  parameters <- glue::glue("query={URLencode(query)}&page={page_number}&pageSize={page_size}&language={language}&{stringify(filters)}")
+  parameters <- glue::glue("query={URLencode(query)}&page={page_number}&pageSize={page_size}&language={language}&{hash_to_string(filters)}")
   api <- api_class(
     api_type = "nomenclature_search",
     id = identifier,

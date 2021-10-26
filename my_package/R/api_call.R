@@ -10,6 +10,7 @@
 #' @return response based on the export format
 #' @export
 get_codelist <- function(identifier,
+                         language = "en",
                          export_format = "SDMX-ML",
                          version_format = 2.1,
                          annotations = FALSE) {
@@ -19,7 +20,7 @@ get_codelist <- function(identifier,
     parameters = glue::glue("annotations={tolower(annotations)}"),
     id = identifier
   )
-  api$get_response()
+  dplyr::select(api$get_response(), contains(language) | matches("id"))
 }
 
 

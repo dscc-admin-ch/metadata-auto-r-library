@@ -9,10 +9,10 @@
 #' @field language character (default = "en"). The language of the response data.
 #' Available are 'fr', 'de', 'it', 'en'
 #' @field version_format numeric (default = 2.1). The export format's version
-#' (2.0 or 2.1 when format is SDMX-ML) 
+#' (2.0 or 2.1 when format is SDMX-ML)
 #' (for 'codelist')
 #' @field api_url character. The url to make the request to.
-#' 
+#'
 #' @importFrom methods new
 api_class <- setRefClass(
   "Api",
@@ -38,7 +38,7 @@ api_class <- setRefClass(
         parameters = parameters,
         id = id,
         language = language,
-        version_format = version_format,
+        version_format = version_format
       )
       get_url(id, export_format, version_format, language)
     },
@@ -60,7 +60,7 @@ api_class <- setRefClass(
         "nomenclature_one_level" =
           glue::glue("Nomenclatures/{id}/levelexport/CSV"),
         "nomenclature_multiple_levels" =
-          glue::glue("Nomenclatures/{id}/multiplelevels/CSV"),
+          glue::glue("Nomenclatures/{id}/multiplelevels/CSV")
       )
       api_url <<- url_mapping[[api_type]]
     }

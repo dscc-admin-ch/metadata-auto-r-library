@@ -9,3 +9,6 @@ library(glue)
 library(httr)
 library(jsonlite)
 library(rsdmx)
+
+# pkgload::load_all('my_package')
+# styler::style_pkg('my_package')

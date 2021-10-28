@@ -10,5 +10,6 @@ library(httr)
 library(jsonlite)
 library(rsdmx)
 
-# pkgload::load_all('my_package')
-# styler::style_pkg('my_package')
+# pkgload::load_all('fso.metadata')
+# styler::style_pkg('fso.metadata')
+# testthat::test_file("fso.metadata/tests/testthat.R")

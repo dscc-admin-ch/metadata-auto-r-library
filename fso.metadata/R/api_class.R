@@ -6,7 +6,7 @@
 #' Available are CSV, XLSX, SDMX-ML and JSON
 #' @field parameters character. Additional request parameters
 #' @field id character. The identifier or id of the request's object
-#' @field language character (default = "en"). The language of the response data.
+#' @field language character (default = "en"). Language of the response data.
 #' Available are 'fr', 'de', 'it', 'en'
 #' @field version_format numeric (default = 2.1). The export format's version
 #' (2.0 or 2.1 when format is SDMX-ML)

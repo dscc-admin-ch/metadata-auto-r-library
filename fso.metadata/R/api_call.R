@@ -10,7 +10,7 @@
 #' @return response based on the export format
 #' @export
 get_codelist <- function(identifier,
-                         language = "en",
+                         language = "fr",
                          export_format = "SDMX-ML",
                          version_format = 2.1,
                          annotations = FALSE) {
@@ -32,7 +32,7 @@ get_codelist <- function(identifier,
 #'
 #' @return data structure
 #' @export
-get_data_structure <- function(identifier, language = "en") {
+get_data_structure <- function(identifier, language = "fr") {
   api <- api_class(
     api_type = "dcat_data_structure",
     id = identifier,
@@ -55,11 +55,16 @@ get_data_structure <- function(identifier, language = "en") {
 #' (Code, Parent and Name in the selected language)
 #' @export
 get_nomenclature_one_level <- function(identifier,
-                                       filters,
+                                       filters=hash::hash(),
                                        level_number = 1,
-                                       language = "en",
+                                       language = "fr",
                                        annotations = FALSE) {
-  parameters <- glue::glue("language={language}&level={level_number}&annotations={tolower(annotations)}&{hash_to_string(filters)}")
+  parameters <- glue::glue(
+    "language={language}",
+    "&level={level_number}",
+    "&annotations={tolower(annotations)}",
+    "&{hash_to_string(filters)}"
+  )
   print(parameters)
   api <- api_class(
     api_type = "nomenclature_one_level",
@@ -85,12 +90,18 @@ get_nomenclature_one_level <- function(identifier,
 #' from `level_from` to `level_to` codes
 #' @export
 get_nomenclature_multiple_levels <- function(identifier,
-                                             filters,
+                                             filters=hash::hash(),
                                              level_from = 1,
                                              level_to = 2,
-                                             language = "en",
+                                             language = "fr",
                                              annotations = FALSE) {
-  parameters <- glue::glue("language={language}&levelFrom={level_from}&levelTo={level_to}&annotations={tolower(annotations)}&{hash_to_string(filters)}")
+  parameters <- glue::glue(
+    "language={language}",
+    "&levelFrom={level_from}",
+    "&levelTo={level_to}",
+    "&annotations={tolower(annotations)}",
+    "&{hash_to_string(filters)}"
+  )
   api <- api_class(
     api_type = "nomenclature_multiple_levels",
     id = identifier,

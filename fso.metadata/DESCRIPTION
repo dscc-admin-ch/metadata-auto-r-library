@@ -20,5 +20,6 @@ Imports:
   httr, 
   jsonlite,
   methods,
-  rsdmx
+  rsdmx,
+  testthat
 RoxygenNote: 7.1.1

@@ -10,13 +10,12 @@ Description: This package aims to simplify the access to the Swiss Federal Stati
 Depends: R (>= 3.1.0)
 License: GPL (>= 2)
 Encoding: UTF-8
-URL: https://renkulab.io/gitlab/pauline.maury-laribiere/metadata-auto-r-library
+URL: https://renkulab.io/gitlab/dscc/metadata-auto-r-library
 LazyData: true
 Imports:
   data.table,
   dplyr,
   glue, 
-  hash,
   httr, 
   jsonlite,
   methods,

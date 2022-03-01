@@ -52,7 +52,7 @@ api_class <- setRefClass(
       request_function(url)
     },
     get_url = function(id, export_format, version_format, language) {
-      url_mapping <- hash::hash(
+      url_mapping <- list(
         "codelist" =
           glue::glue("CodeLists/{id}/exports/{export_format}/{version_format}"),
         "dcat_data_structure" =
@@ -66,3 +66,4 @@ api_class <- setRefClass(
     }
   )
 )
+

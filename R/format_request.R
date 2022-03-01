@@ -39,7 +39,7 @@ REQUEST_FUNCTION_MAPPING <- list(
 #' list("a" = list("1"), "b" = list("2", "3"))
 #' becomes "a=1&b=2&b=3"
 #'
-#' @param filters hash object
+#' @param filters named list
 #'
 #' @return formatted string of parameters
 list_to_string <- function(filters) {

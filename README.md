@@ -51,7 +51,7 @@ one_level_df <- get_nomenclature_one_level(identifier, level_number, filters, la
     Parameters:
         - identifier ("character"): nomenclature's identifier
         - level_number ("numeric"): level to export
-        - filter (hash::hash): additionnal filters (hash)
+        - filter (list): additionnal filters in form of named list
         - language ("character", default='fr'): response data's language 
             Available are 'fr', 'de', 'it', 'en'.
         - annotations (bool, default=FALSE): flag to include annotations
@@ -69,7 +69,7 @@ multiple_levels_df = get_nomenclature_multiple_levels(identifier, level_from, le
         - identifier ("character"): nomenclature's identifier
         - level_from ("numeric"): the 1st level to include
         - level_to ("numeric"): the last level to include
-        - filter (hash::hash): additionnal filters
+        - filter (list): additionnal filters in form of named list
         - language ("character", default='fr'): response data's language 
             Available are 'fr', 'de', 'it', 'en'.
         - annotations (bool, default=FALSE): flag to include annotations

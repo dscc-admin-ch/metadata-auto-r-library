@@ -14,12 +14,12 @@ knitr::opts_chunk$set(echo = TRUE)
 You can install the library with
 
 ```{r install}
-devtools::install_github("SDCC/metadata-auto-r-library")
+devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
 ```
 
 then at the beginning of your R script, you will need to 
 ```{r library}
-library("metadata-auto-r-library")
+library("fso.metadata")
 ```
 
 
@@ -34,7 +34,7 @@ get_codelist(identifier='CL_NOGA_SECTION', language='de')
 
 ## Nomenclature
 ```{r , echo=FALSE}
-my_filters <- hash::hash(
+my_filters <- list(
   'AF_ACTIVE'= list("0"),
   'AFC_ISCO_REDUCED_LIST' = list("1")
 )

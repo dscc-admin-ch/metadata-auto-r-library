@@ -10,7 +10,7 @@ This public library is made available for the internal FSO staff, the federal ad
 
 You can install the library with
 ```
-devtools::install_github("SDCC/metadata-auto-r-library")
+devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
 ```
 
 then at the beginning of your R script, you will need to 

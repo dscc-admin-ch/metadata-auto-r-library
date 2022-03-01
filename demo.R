@@ -1,7 +1,9 @@
 # When the package will be finished, install via CRAN
-
 # install.packages("fso.metadata")
-# library("fso.metadata")
+
+# Currently use:
+devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
+library("fso.metadata")
 
 
 # Get a codelist 

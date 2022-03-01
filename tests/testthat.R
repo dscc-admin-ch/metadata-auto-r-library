@@ -1,6 +1,6 @@
-testthat::test_that("hash_to_string", {
+testthat::test_that("list_to_string", {
   expect_equal(
-    hash_to_string(hash::hash("a" = list("1"), "b" = list("2", "3"))),
+    list_to_string(list("a" = list("1"), "b" = list("2", "3"))),
     "a=1&b=2&b=3"
   )
 })

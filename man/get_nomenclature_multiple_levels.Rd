@@ -6,7 +6,7 @@
 \usage{
 get_nomenclature_multiple_levels(
   identifier,
-  filters = hash::hash(),
+  filters = list(),
   level_from = 1,
   level_to = 2,
   language = "fr",

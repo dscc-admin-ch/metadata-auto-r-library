@@ -1,7 +1,7 @@
 #' Get a codelist based on an identifier
 #'
 #' @param identifier  the codelist's identifier
-#' @param language string for language to return. 
+#' @param language string for language to return.
 #' Available are 'fr', 'de', 'it', 'en'.
 #' @param export_format the export's format
 #' Available are CSV, XLSX, SDMX-ML or JSON.
@@ -41,7 +41,7 @@ get_codelist <- function(identifier,
 #' (Code, Parent and Name in the selected language)
 #' @export
 get_nomenclature_one_level <- function(identifier,
-                                       filters = hash::hash(),
+                                       filters = list(),
                                        level_number = 1,
                                        language = "fr",
                                        annotations = FALSE) {
@@ -49,7 +49,7 @@ get_nomenclature_one_level <- function(identifier,
     "language={language}",
     "&level={level_number}",
     "&annotations={tolower(annotations)}",
-    "&{hash_to_string(filters)}"
+    "&{list_to_string(filters)}"
   )
   print(parameters)
   api <- api_class(
@@ -76,7 +76,7 @@ get_nomenclature_one_level <- function(identifier,
 #' from `level_from` to `level_to` codes
 #' @export
 get_nomenclature_multiple_levels <- function(identifier,
-                                             filters = hash::hash(),
+                                             filters = list(),
                                              level_from = 1,
                                              level_to = 2,
                                              language = "fr",
@@ -86,7 +86,7 @@ get_nomenclature_multiple_levels <- function(identifier,
     "&levelFrom={level_from}",
     "&levelTo={level_to}",
     "&annotations={tolower(annotations)}",
-    "&{hash_to_string(filters)}"
+    "&{list_to_string(filters)}"
   )
   api <- api_class(
     api_type = "nomenclature_multiple_levels",
@@ -96,4 +96,3 @@ get_nomenclature_multiple_levels <- function(identifier,
   )
   res <- api$get_response()
 }
-

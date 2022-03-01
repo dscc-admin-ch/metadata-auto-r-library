@@ -6,7 +6,7 @@
 \usage{
 get_nomenclature_one_level(
   identifier,
-  filters = hash::hash(),
+  filters = list(),
   level_number = 1,
   language = "fr",
   annotations = FALSE

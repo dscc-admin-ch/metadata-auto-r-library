@@ -15,7 +15,7 @@ get_codelist(
 \arguments{
 \item{identifier}{the codelist's identifier}
 
-\item{language}{string for language to return. 
+\item{language}{string for language to return.
 Available are 'fr', 'de', 'it', 'en'.}
 
 \item{export_format}{the export's format

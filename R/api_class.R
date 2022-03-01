@@ -66,4 +66,3 @@ api_class <- setRefClass(
     }
   )
 )
-

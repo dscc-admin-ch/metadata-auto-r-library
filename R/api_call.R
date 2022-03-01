@@ -1,7 +1,7 @@
 #' Get a codelist based on an identifier
 #'
 #' @param identifier  the codelist's identifier
-#' @param language string for language to return. 
+#' @param language string for language to return.
 #' Available are 'fr', 'de', 'it', 'en'.
 #' @param export_format the export's format
 #' Available are CSV, XLSX, SDMX-ML or JSON.
@@ -96,4 +96,3 @@ get_nomenclature_multiple_levels <- function(identifier,
   )
   res <- api$get_response()
 }
-

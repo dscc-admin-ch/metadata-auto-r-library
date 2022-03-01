@@ -11,3 +11,5 @@ data/*
 .dockerignore
 .renkulfsignore
 .renku
+example.html
+example.Rmd

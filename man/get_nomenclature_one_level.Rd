@@ -6,9 +6,9 @@
 \usage{
 get_nomenclature_one_level(
   identifier,
-  filters,
+  filters = hash::hash(),
   level_number = 1,
-  language = "en",
+  language = "fr",
   annotations = FALSE
 )
 }

@@ -14,12 +14,12 @@ knitr::opts_chunk$set(echo = TRUE)
 You can install the library with
 
 ```{r install}
-install.packages("fso.metadata")
+devtools::install_github("SDCC/metadata-auto-r-library")
 ```
 
 then at the beginning of your R script, you will need to 
 ```{r library}
-library("fso.metadata")
+library("metadata-auto-r-library")
 ```
 
 
@@ -31,12 +31,6 @@ library("fso.metadata")
 get_codelist(identifier='CL_NOGA_SECTION', language='de')
 ```
 
-
-## Data Structure
-
-```{r , echo=FALSE}
-get_data_structure(identifier='HCL_NOGA', language='it')
-```
 
 ## Nomenclature
 ```{r , echo=FALSE}

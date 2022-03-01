@@ -1,4 +1,5 @@
 .dockerignore
+.git
 .gitattributes
 .gitignore
 .gitlab-ci.yml
@@ -13,9 +14,4 @@ environment.yml
 example.Rmd
 install.R
 requirements.txt
-
-
-
-
-
 

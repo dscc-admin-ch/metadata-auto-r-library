@@ -4,16 +4,16 @@
 \alias{get_data_structure}
 \title{Get the data structure}
 \usage{
-get_data_structure(identifier, language = "en")
+get_data_structure(identifier, language)
 }
 \arguments{
 \item{identifier}{the dataset's identifier}
 
 \item{language}{the language of the response data
-Available are 'fr', 'de', 'it', 'en'.}
+Available are 'fr', 'de', 'it', 'en'}
 }
 \value{
-data structure
+data structure of dcat
 }
 \description{
 Get the data structure

@@ -10,12 +10,12 @@ This public library is made available for the internal FSO staff, the federal ad
 
 You can install the library with
 ```
-install.packages("fso.metadata")
+devtools::install_github("SDCC/metadata-auto-r-library")
 ```
 
 then at the beginning of your R script, you will need to 
 ```
-library("fso.metadata")
+library("metadata-auto-r-library")
 ```
 
 

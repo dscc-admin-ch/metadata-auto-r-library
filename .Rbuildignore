@@ -1,2 +1,15 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+.gitattributes
+.gitignore
+.gitlab-ci.yml
+Dockerfile
+environment.yml
+install.R
+requirements.txt
+data/*
+.dockerignore
+.renkulfsignore
+.renku
+example.html
+example.Rmd

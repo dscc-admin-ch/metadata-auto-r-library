@@ -1,6 +1,8 @@
 #' Get a codelist based on an identifier
 #'
 #' @param identifier  the codelist's identifier
+#' @param language string for language to return. 
+#' Available are 'fr', 'de', 'it', 'en'.
 #' @param export_format the export's format
 #' Available are CSV, XLSX, SDMX-ML or JSON.
 #' @param version_format the export format's version
@@ -20,25 +22,9 @@ get_codelist <- function(identifier,
     parameters = glue::glue("annotations={tolower(annotations)}"),
     id = identifier
   )
-  dplyr::select(api$get_response(), contains(language) | matches("id"))
-}
-
-
-#' Get the data structure
-#'
-#' @param identifier the dataset's identifier
-#' @param language  the language of the response data
-#' Available are 'fr', 'de', 'it', 'en'.
-#'
-#' @return data structure
-#' @export
-get_data_structure <- function(identifier, language = "fr") {
-  api <- api_class(
-    api_type = "dcat_data_structure",
-    id = identifier,
-    language = language
+  dplyr::select(
+    api$get_response(), dplyr::contains(language) | dplyr::matches("id")
   )
-  api$get_response()
 }
 
 
@@ -55,7 +41,7 @@ get_data_structure <- function(identifier, language = "fr") {
 #' (Code, Parent and Name in the selected language)
 #' @export
 get_nomenclature_one_level <- function(identifier,
-                                       filters=hash::hash(),
+                                       filters = hash::hash(),
                                        level_number = 1,
                                        language = "fr",
                                        annotations = FALSE) {
@@ -90,7 +76,7 @@ get_nomenclature_one_level <- function(identifier,
 #' from `level_from` to `level_to` codes
 #' @export
 get_nomenclature_multiple_levels <- function(identifier,
-                                             filters=hash::hash(),
+                                             filters = hash::hash(),
                                              level_from = 1,
                                              level_to = 2,
                                              language = "fr",
@@ -110,3 +96,4 @@ get_nomenclature_multiple_levels <- function(identifier,
   )
   res <- api$get_response()
 }
+

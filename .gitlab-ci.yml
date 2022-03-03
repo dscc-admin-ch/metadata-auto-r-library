@@ -5,6 +5,7 @@ variables:
 
 stages:
   - build
+  - deploy
 
 image_build:
   stage: build
@@ -15,3 +16,20 @@ image_build:
     CI_COMMIT_SHA_7=$(echo $CI_COMMIT_SHA | cut -c1-7)
     docker build --tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA_7 .
     docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA_7
+  tags:
+    - image-build
+  except:
+    variables:
+      - $CI_PROJECT_URL == "https://gitlab.com/dscc/fso-metadata-r"
+
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo 'Nothing to do...'
+  artifacts:
+    paths:
+    - public
+  only:
+    variables:
+      - $CI_PROJECT_URL == "https://gitlab.com/dscc/fso-metadata-r"

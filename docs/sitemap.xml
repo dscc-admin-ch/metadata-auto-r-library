@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://dscc.fso_metadata/index.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/Api-class.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/csv_request.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/get_codelist.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/get_nomenclature_multiple_levels.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/get_nomenclature_one_level.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/json_request.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/list_to_string.html</loc>
+  </url>
+  <url>
+    <loc>https://dscc.fso_metadata/reference/sdmx_request.html</loc>
+  </url>
+</urlset>

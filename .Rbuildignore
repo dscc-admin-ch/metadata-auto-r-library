@@ -15,3 +15,6 @@ example.Rmd
 install.R
 requirements.txt
 
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

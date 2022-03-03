@@ -29,7 +29,7 @@ pages:
     - echo 'Nothing to do...'
   artifacts:
     paths:
-    - docs
+    - public
   only:
     variables:
       - $CI_PROJECT_URL == "https://gitlab.com/d6538/fso-metadata-r"

@@ -12,3 +12,4 @@ devtools::install_github("opensdmx/rsdmx")
 
 ## Use pkgdown for documentation
 # pkgdown::build_site()
+# pkgdown::preview_site(pkg = ".", path = ".")

@@ -20,7 +20,7 @@ image_build:
     - image-build
   except:
     variables:
-      - $CI_PROJECT_URL == "https://gitlab.com/dscc/fso-metadata-r"
+      - $CI_PROJECT_URL == "https://gitlab.com/d6538/fso-metadata-r"
 
 pages:
   stage: deploy
@@ -32,4 +32,4 @@ pages:
     - docs
   only:
     variables:
-      - $CI_PROJECT_URL == "https://gitlab.com/dscc/fso-metadata-r"
+      - $CI_PROJECT_URL == "https://gitlab.com/d6538/fso-metadata-r"

@@ -102,3 +102,5 @@ All the APIs made available in this library are also documented in Swagger UI sh
 ## Example
 
 Examples for each API are provided in the [R Markdown](https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/blob/master/example.Rmd).
+
+A documentation page is also available [here](https://d6538.gitlab.io/fso-metadata-r/).

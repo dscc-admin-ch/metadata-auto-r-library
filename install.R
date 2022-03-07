@@ -2,6 +2,7 @@ install.packages(c(
   "devtools", "roxygen2", "document", "styler", "httr", "jsonlite", "glue",
   "pkgdown"
 ))
+install.packages("ggplot")
 devtools::install_github("opensdmx/rsdmx")
 
 ## Load and test library

@@ -1,6 +1,8 @@
 #' Get a codelist based on an identifier
 #'
-#' @param identifier  the codelist's identifier
+#' @param identifier the codelist's identifier
+#' @param server server on which to query API
+#' Available are 'i14y' and 'abn'.
 #' @param language string for language(s) to return.
 #' Available are 'all', 'fr', 'de', 'it', 'en'.
 #' If 'all' (default), all languages are returned.
@@ -13,12 +15,14 @@
 #' @return response based on the export format
 #' @export
 get_codelist <- function(identifier,
+                         server = 'I14Y',
                          language = "all",
                          export_format = "SDMX-ML",
                          version_format = 2.1,
                          annotations = FALSE) {
   api <- api_class(
     api_type = "codelist",
+    server = server,
     id = identifier,
     language = language,
     export_format = export_format,
@@ -31,6 +35,8 @@ get_codelist <- function(identifier,
 #' Get one level of a nomenclature
 #'
 #' @param identifier nomenclature's identifier
+#' @param server server on which to query API
+#' Available are 'i14y' and 'abn'.
 #' @param filters additionnal filters
 #' @param level_number level to export
 #' @param language  the language of the response data
@@ -41,6 +47,7 @@ get_codelist <- function(identifier,
 #' (Code, Parent and Name in the selected language)
 #' @export
 get_nomenclature_one_level <- function(identifier,
+                                       server = 'I14Y',
                                        filters = list(),
                                        level_number = 1,
                                        language = "all",
@@ -52,6 +59,7 @@ get_nomenclature_one_level <- function(identifier,
   )
   api <- api_class(
     api_type = "nomenclature_one_level",
+    server = server,
     id = identifier,
     language = language,
     parameters = parameters,
@@ -64,6 +72,8 @@ get_nomenclature_one_level <- function(identifier,
 #' Get multiple levels of a nomenclature (from `level_from` to `level_to`)
 #'
 #' @param identifier nomenclature's identifier
+#' @param server server on which to query API
+#' Available are 'i14y' and 'abn'.
 #' @param filters additionnal filters
 #' @param level_from the 1st level to include
 #' @param level_to the last level to include
@@ -75,6 +85,7 @@ get_nomenclature_one_level <- function(identifier,
 #' from `level_from` to `level_to` codes
 #' @export
 get_nomenclature_multiple_levels <- function(identifier,
+                                             server = 'I14Y',
                                              filters = list(),
                                              level_from = 1,
                                              level_to = 2,
@@ -89,6 +100,7 @@ get_nomenclature_multiple_levels <- function(identifier,
   )
   api <- api_class(
     api_type = "nomenclature_multiple_levels",
+    server = server,
     id = identifier,
     parameters = parameters,
     export_format = "CSV"

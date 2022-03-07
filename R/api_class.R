@@ -2,6 +2,8 @@
 #' Api class to make appropriate request based on parameters
 #'
 #' @field api_type character. The name of the api to call (see url_mapping)
+#' @field server server on which to query API
+#' Available are 'I14Y' and 'ABN'
 #' @field export_format character (default = "JSON"). The export's format
 #' Available are CSV, XLSX, SDMX-ML and JSON
 #' @field parameters character. Additional request parameters
@@ -18,6 +20,7 @@ api_class <- setRefClass(
   "Api",
   fields = list(
     api_type = "character",
+    server = "character",
     export_format = "character",
     parameters = "character",
     id = "character",
@@ -27,6 +30,7 @@ api_class <- setRefClass(
   ),
   methods = list(
     initialize = function(...,
+                          server = 'I14Y',
                           export_format = "JSON",
                           parameters = "",
                           id = "",
@@ -34,6 +38,7 @@ api_class <- setRefClass(
                           version_format = 2.1) {
       callSuper(
         ...,
+        server = server,
         export_format = export_format,
         parameters = parameters,
         id = id,
@@ -42,39 +47,41 @@ api_class <- setRefClass(
       )
       get_url(id, export_format, version_format, language)
     },
-    get_response = function() {
-      # Select type of call to API
-      request_function <- REQUEST_FUNCTION_MAPPING[[export_format]]
-      if (parameters == "") {
-        url <- glue::glue("{BASE_URL}/api/{api_url}")
-      } else {
-        url <- glue::glue("{BASE_URL}/api/{api_url}?{parameters}")
-      }
-      
-      # API call
-      res <- request_function(url)
-      
-      # If specified language, keep only language specific columns
-      if(language != "all") {
-        res <- dplyr::select(
-          res, dplyr::contains(language) | dplyr::matches("id")
-        )
-      }
-      res
-    },
     get_url = function(id, export_format, version_format, language) {
       # Map function names to specific API URL
       url_mapping <- list(
         "codelist" =
           glue::glue("CodeLists/{id}/exports/{export_format}/{version_format}"),
-        "dcat_data_structure" =
-          glue::glue("DataStructures/{id}/{language}"),
         "nomenclature_one_level" =
           glue::glue("Nomenclatures/{id}/levelexport/CSV"),
         "nomenclature_multiple_levels" =
           glue::glue("Nomenclatures/{id}/multiplelevels/CSV")
       )
       api_url <<- url_mapping[[api_type]]
+    },
+    get_response = function() {
+      # API call to url
+      url <- glue::glue("{SERVERS[[server]]}/api/{api_url}?{parameters}")
+      res <- REQUEST_FUNCTION_MAPPING[[export_format]](url)
+      
+      # If specified language, keep only language specific columns
+      if(language != "all") { res <- remove_other_languages(res, language) }
+      
+      res
     }
   )
 )
+
+
+#' Remove columns that belong to other languages than the selected one
+#'
+#' @param df data.frame returned from API with columns for all languages
+#' @param language language to keep
+#'
+#' @return dataframe with columns relevant to selected language only
+remove_other_languages <- function(df, language) {
+  to_remove <- glue::glue(
+    "[.|_]+({paste(LANGUAGES[LANGUAGES != language], collapse = '|')})$"
+  )
+  df[, ! names(df) %in% names(df)[stringr::str_detect(names(df), to_remove)]]
+}

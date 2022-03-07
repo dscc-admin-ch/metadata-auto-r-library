@@ -1,8 +1,9 @@
 #' Get a codelist based on an identifier
 #'
 #' @param identifier  the codelist's identifier
-#' @param language string for language to return.
-#' Available are 'fr', 'de', 'it', 'en'.
+#' @param language string for language(s) to return.
+#' Available are 'all', 'fr', 'de', 'it', 'en'.
+#' If 'all' (default), all languages are returned.
 #' @param export_format the export's format
 #' Available are CSV, XLSX, SDMX-ML or JSON.
 #' @param version_format the export format's version
@@ -12,19 +13,18 @@
 #' @return response based on the export format
 #' @export
 get_codelist <- function(identifier,
-                         language = "fr",
+                         language = "all",
                          export_format = "SDMX-ML",
                          version_format = 2.1,
                          annotations = FALSE) {
   api <- api_class(
     api_type = "codelist",
+    id = identifier,
+    language = language,
     export_format = export_format,
-    parameters = glue::glue("annotations={tolower(annotations)}"),
-    id = identifier
+    parameters = glue::glue("annotations={tolower(annotations)}")
   )
-  dplyr::select(
-    api$get_response(), dplyr::contains(language) | dplyr::matches("id")
-  )
+  api$get_response()
 }
 
 
@@ -43,18 +43,17 @@ get_codelist <- function(identifier,
 get_nomenclature_one_level <- function(identifier,
                                        filters = list(),
                                        level_number = 1,
-                                       language = "fr",
+                                       language = "all",
                                        annotations = FALSE) {
   parameters <- glue::glue(
-    "language={language}",
-    "&level={level_number}",
+    "level={level_number}",
     "&annotations={tolower(annotations)}",
     "&{list_to_string(filters)}"
   )
-  print(parameters)
   api <- api_class(
     api_type = "nomenclature_one_level",
     id = identifier,
+    language = language,
     parameters = parameters,
     export_format = "CSV"
   )

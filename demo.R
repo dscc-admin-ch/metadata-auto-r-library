@@ -1,5 +1,5 @@
 install.packages("remotes")
-remotes::install_gitlab("DSCC/fso-metadata-r")
+remotes::install_gitlab("DSCC/fso-metadata")
 
 library(fso.metadata)
 

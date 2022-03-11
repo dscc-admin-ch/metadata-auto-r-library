@@ -11,7 +11,7 @@ This public library is made available for the internal FSO staff, the federal ad
 You can install the library with
 ```
 install.packages("remotes")
-remotes::install_gitlab("DSCC/fso-metadata-r")
+remotes::install_gitlab("DSCC/fso-metadata")
 ```
 
 then at the beginning of your R script, you will need to 

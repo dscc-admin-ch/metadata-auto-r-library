@@ -114,6 +114,7 @@
 
     <pre class="usage"><span class='fu'>get_nomenclature_multiple_levels</span><span class='op'>(</span>
   <span class='va'>identifier</span>,
+  environment <span class='op'>=</span> <span class='st'>"PRD"</span>,
   filters <span class='op'>=</span> <span class='fu'><a href='https://rdrr.io/r/base/list.html'>list</a></span><span class='op'>(</span><span class='op'>)</span>,
   level_from <span class='op'>=</span> <span class='fl'>1</span>,
   level_to <span class='op'>=</span> <span class='fl'>2</span>,
@@ -127,6 +128,11 @@
     <tr>
       <th>identifier</th>
       <td><p>nomenclature's identifier</p></td>
+    </tr>
+    <tr>
+      <th>environment</th>
+      <td><p>environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.</p></td>
     </tr>
     <tr>
       <th>filters</th>

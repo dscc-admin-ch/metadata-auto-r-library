@@ -6,14 +6,18 @@
 \usage{
 get_nomenclature_one_level(
   identifier,
+  environment = "PRD",
   filters = list(),
   level_number = 1,
-  language = "fr",
+  language = "all",
   annotations = FALSE
 )
 }
 \arguments{
 \item{identifier}{nomenclature's identifier}
+
+\item{environment}{environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.}
 
 \item{filters}{additionnal filters}
 

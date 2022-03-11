@@ -114,7 +114,8 @@
 
     <pre class="usage"><span class='fu'>get_codelist</span><span class='op'>(</span>
   <span class='va'>identifier</span>,
-  language <span class='op'>=</span> <span class='st'>"fr"</span>,
+  environment <span class='op'>=</span> <span class='st'>"PRD"</span>,
+  language <span class='op'>=</span> <span class='st'>"all"</span>,
   export_format <span class='op'>=</span> <span class='st'>"SDMX-ML"</span>,
   version_format <span class='op'>=</span> <span class='fl'>2.1</span>,
   annotations <span class='op'>=</span> <span class='cn'>FALSE</span>
@@ -128,9 +129,15 @@
       <td><p>the codelist's identifier</p></td>
     </tr>
     <tr>
+      <th>environment</th>
+      <td><p>environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.</p></td>
+    </tr>
+    <tr>
       <th>language</th>
-      <td><p>string for language to return.
-Available are 'fr', 'de', 'it', 'en'.</p></td>
+      <td><p>string for language(s) to return.
+Available are 'all', 'fr', 'de', 'it', 'en'.
+If 'all' (default), all languages are returned.</p></td>
     </tr>
     <tr>
       <th>export_format</th>

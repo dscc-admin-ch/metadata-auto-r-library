@@ -121,6 +121,9 @@
 <dl>
 <dt><code>api_type</code></dt><dd><p>character. The name of the api to call (see url_mapping)</p></dd>
 
+<dt><code>environment</code></dt><dd><p>environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.</p></dd>
+
 <dt><code>export_format</code></dt><dd><p>character (default = "JSON"). The export's format
 Available are CSV, XLSX, SDMX-ML and JSON</p></dd>
 
@@ -128,8 +131,8 @@ Available are CSV, XLSX, SDMX-ML and JSON</p></dd>
 
 <dt><code>id</code></dt><dd><p>character. The identifier or id of the request's object</p></dd>
 
-<dt><code>language</code></dt><dd><p>character (default = "en"). Language of the response data.
-Available are 'fr', 'de', 'it', 'en'</p></dd>
+<dt><code>language</code></dt><dd><p>character (default = "all"). Language of the response data.
+Available are 'all', 'fr', 'de', 'it', 'en'</p></dd>
 
 <dt><code>version_format</code></dt><dd><p>numeric (default = 2.1). The export format's version
 (2.0 or 2.1 when format is SDMX-ML)

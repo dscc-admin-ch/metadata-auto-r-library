@@ -13,6 +13,9 @@ Api class to make appropriate request based on parameters
 \describe{
 \item{\code{api_type}}{character. The name of the api to call (see url_mapping)}
 
+\item{\code{environment}}{environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.}
+
 \item{\code{export_format}}{character (default = "JSON"). The export's format
 Available are CSV, XLSX, SDMX-ML and JSON}
 
@@ -20,8 +23,8 @@ Available are CSV, XLSX, SDMX-ML and JSON}
 
 \item{\code{id}}{character. The identifier or id of the request's object}
 
-\item{\code{language}}{character (default = "en"). Language of the response data.
-Available are 'fr', 'de', 'it', 'en'}
+\item{\code{language}}{character (default = "all"). Language of the response data.
+Available are 'all', 'fr', 'de', 'it', 'en'}
 
 \item{\code{version_format}}{numeric (default = 2.1). The export format's version
 (2.0 or 2.1 when format is SDMX-ML)

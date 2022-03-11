@@ -24,7 +24,7 @@ json_request <- function(url) {
 #'
 #' @return dataframe response
 csv_request <- function(url) {
-  read.csv(url)
+  read.csv(url, encoding = "UTF-8")
 }
 
 # Request function based on expected response
@@ -55,4 +55,3 @@ list_to_string <- function(filters) {
   }
   string
 }
-

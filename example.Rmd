@@ -14,7 +14,8 @@ knitr::opts_chunk$set(echo = TRUE)
 You can install the library with
 
 ```{r install}
-devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
+install.packages("remotes")
+remotes::install_gitlab("DSCC/fso-metadata-r")
 ```
 
 then at the beginning of your R script, you will need to 
@@ -43,7 +44,7 @@ my_filters <- list(
 
 ```{r , echo=FALSE}
 res <- get_nomenclature_one_level(identifier='HCL_CH_ISCO_19_PROF', filters=my_filters, level_number=2, language='fr')
-names(res)
+head(res)
 ```
 
 ```{r , echo=FALSE}

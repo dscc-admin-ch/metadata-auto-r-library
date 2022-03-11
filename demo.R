@@ -31,6 +31,7 @@ head(multi_nomenclature_it, 8)
 
 
 ### 3. Concrete example from Mr. van Nieuwkoop with Noga Data
+# For this example, you need Noga data in a data/ folder
 library(ggplot2)
 library(tidyverse)
 

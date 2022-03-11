@@ -114,4 +114,4 @@ Examples for each API are provided in the [R Markdown](https://renkulab.io/gitla
 
 Practical [demo](https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/blob/master/demo.R).
 
-A documentation page is also available [here](https://DSCC.gitlab.io/fso-metadata-r/).
+A documentation page is also available [here](https://DSCC.gitlab.io/fso-metadata/).

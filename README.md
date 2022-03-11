@@ -10,7 +10,8 @@ This public library is made available for the internal FSO staff, the federal ad
 
 You can install the library with
 ```
-devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
+install.packages("remotes")
+remotes::install_gitlab("DSCC/fso-metadata-r")
 ```
 
 then at the beginning of your R script, you will need to 
@@ -25,11 +26,15 @@ Based on the metadata that you want, you will call certain functions and paramet
 ### Codelists
 1. Export a codelist based on an identifier
 ```
-codelist <- get_codelist(identifier, export_format, version_format, annotations)
+codelist <- get_codelist(identifier, environment, language, export_format, version_format, annotations)
 ```
 
     Parameters:
         - identifier ("character"): the codelist's identifier
+        - environment ("character", default="PRD" for production)
+            Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.
+        - language ("character", default="all" for all languages, no filtering)
+            Available are 'all', 'fr', 'de', 'it', 'en'.
         - export_format ("character", default="SDMX-ML"): the export's format. 
             Available are CSV, XLSX, SDMX-ML or SDMX-JSON.
         - version_format ("numeric", default=2.1): the export format's version 
@@ -45,11 +50,13 @@ codelist <- get_codelist(identifier, export_format, version_format, annotations)
    
 1. Export one level of a nomenclature
 ```
-one_level_df <- get_nomenclature_one_level(identifier, level_number, filters, language, annotations)
+one_level_df <- get_nomenclature_one_level(identifier, environment, level_number, filters, language, annotations)
 ```
 
     Parameters:
         - identifier ("character"): nomenclature's identifier
+        - environment ("character", default="PRD" for production)
+            Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.
         - level_number ("numeric"): level to export
         - filter (list): additionnal filters in form of named list
         - language ("character", default='fr'): response data's language 
@@ -62,11 +69,13 @@ one_level_df <- get_nomenclature_one_level(identifier, level_number, filters, la
 
 2. Export multiple levels of a nomenclature (from `level_from` to `level_to`)
 ```
-multiple_levels_df = get_nomenclature_multiple_levels(identifier, level_from, level_to, filters, language, annotations)
+multiple_levels_df = get_nomenclature_multiple_levels(identifier, environment, level_from, level_to, filters, language, annotations)
 ```
 
     Parameters:
         - identifier ("character"): nomenclature's identifier
+        - environment ("character", default="PRD" for production)
+            Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.
         - level_from ("numeric"): the 1st level to include
         - level_to ("numeric"): the last level to include
         - filter (list): additionnal filters in form of named list
@@ -103,4 +112,6 @@ All the APIs made available in this library are also documented in Swagger UI sh
 
 Examples for each API are provided in the [R Markdown](https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/blob/master/example.Rmd).
 
-A documentation page is also available [here](https://d6538.gitlab.io/fso-metadata-r/).
+Practical [demo](https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/blob/master/demo.R).
+
+A documentation page is also available [here](https://DSCC.gitlab.io/fso-metadata-r/).

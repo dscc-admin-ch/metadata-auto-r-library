@@ -6,7 +6,8 @@
 \usage{
 get_codelist(
   identifier,
-  language = "fr",
+  environment = "PRD",
+  language = "all",
   export_format = "SDMX-ML",
   version_format = 2.1,
   annotations = FALSE
@@ -15,8 +16,12 @@ get_codelist(
 \arguments{
 \item{identifier}{the codelist's identifier}
 
-\item{language}{string for language to return.
-Available are 'fr', 'de', 'it', 'en'.}
+\item{environment}{environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.}
+
+\item{language}{string for language(s) to return.
+Available are 'all', 'fr', 'de', 'it', 'en'.
+If 'all' (default), all languages are returned.}
 
 \item{export_format}{the export's format
 Available are CSV, XLSX, SDMX-ML or JSON.}

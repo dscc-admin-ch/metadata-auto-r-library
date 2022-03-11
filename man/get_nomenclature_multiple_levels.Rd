@@ -6,6 +6,7 @@
 \usage{
 get_nomenclature_multiple_levels(
   identifier,
+  environment = "PRD",
   filters = list(),
   level_from = 1,
   level_to = 2,
@@ -15,6 +16,9 @@ get_nomenclature_multiple_levels(
 }
 \arguments{
 \item{identifier}{nomenclature's identifier}
+
+\item{environment}{environment on which to query API
+Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.}
 
 \item{filters}{additionnal filters}
 

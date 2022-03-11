@@ -2,8 +2,8 @@
 #' Api class to make appropriate request based on parameters
 #'
 #' @field api_type character. The name of the api to call (see url_mapping)
-#' @field server server on which to query API
-#' Available are 'I14Y' and 'ABN'
+#' @field environment environment on which to query API
+#' Available are 'PRD', 'ABN', 'TEST', 'QA' and 'DEV'.
 #' @field export_format character (default = "JSON"). The export's format
 #' Available are CSV, XLSX, SDMX-ML and JSON
 #' @field parameters character. Additional request parameters
@@ -20,7 +20,7 @@ api_class <- setRefClass(
   "Api",
   fields = list(
     api_type = "character",
-    server = "character",
+    environment = "character",
     export_format = "character",
     parameters = "character",
     id = "character",
@@ -30,7 +30,7 @@ api_class <- setRefClass(
   ),
   methods = list(
     initialize = function(...,
-                          server = 'I14Y',
+                          environment = "PRD",
                           export_format = "JSON",
                           parameters = "",
                           id = "",
@@ -38,7 +38,7 @@ api_class <- setRefClass(
                           version_format = 2.1) {
       callSuper(
         ...,
-        server = server,
+        environment = environment,
         export_format = export_format,
         parameters = parameters,
         id = id,
@@ -61,12 +61,14 @@ api_class <- setRefClass(
     },
     get_response = function() {
       # API call to url
-      url <- glue::glue("{SERVERS[[server]]}/api/{api_url}?{parameters}")
+      url <- glue::glue("{ENVIRONMENTS[[environment]]}/api/{api_url}?{parameters}")
       res <- REQUEST_FUNCTION_MAPPING[[export_format]](url)
-      
+
       # If specified language, keep only language specific columns
-      if(language != "all") { res <- remove_other_languages(res, language) }
-      
+      if (language != "all") {
+        res <- remove_other_languages(res, language)
+      }
+
       res
     }
   )
@@ -83,5 +85,5 @@ remove_other_languages <- function(df, language) {
   to_remove <- glue::glue(
     "[.|_]+({paste(LANGUAGES[LANGUAGES != language], collapse = '|')})$"
   )
-  df[, ! names(df) %in% names(df)[stringr::str_detect(names(df), to_remove)]]
+  df[, !names(df) %in% names(df)[stringr::str_detect(names(df), to_remove)]]
 }

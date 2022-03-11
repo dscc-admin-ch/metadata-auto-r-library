@@ -13,6 +13,7 @@ Dockerfile
 environment.yml
 example.Rmd
 install.R
+public/*
 requirements.txt
 
 ^_pkgdown\.yml$

@@ -1,78 +1,101 @@
+install.packages("remotes")
+remotes::install_gitlab("DSCC/fso-metadata-r")
 
-### Preparation ###
-devtools::install_url("https://renkulab.io/gitlab/dscc/metadata-auto-r-library/-/archive/v002/metadata-auto-r-library-v002.tar.gz")
 library(fso.metadata)
-library(ggplot2)
-library(tidyverse)
+
 
 ### 1. Get a codelist ###
 # All languages
-codelist <- get_codelist(identifier='CL_NOGA_SECTION')
+codelist <- get_codelist(identifier = "CL_NOGA_DIVISION")
 head(codelist, 3)
 
+### 1. Get a codelist ###
 # In french
-codelist_fr <- get_codelist(identifier='CL_NOGA_SECTION', language='fr')
+codelist_fr <- get_codelist(identifier = "CL_NOGA_SECTION", language = "fr")
 head(codelist_fr, 3)
 
+# In german
+codelist_de <- get_codelist(identifier = "CL_NOGA_SECTION", language = "de")
+head(codelist_de, 3)
 
-### 2. Get a nomenclature of one level ###
-# All language: Level 1
-nomenclature <- get_nomenclature_one_level(
-  identifier='HCL_CH_ISCO_19_PROF', 
-  level_number=2
+
+### 2. Get a nomenclature of multiple levels ###
+# In italian
+multi_nomenclature_it <- get_nomenclature_multiple_levels(
+  identifier = "HCL_CH_ISCO_19_PROF",
+  level_from = 1,
+  level_to = 6,
+  language = "it"
 )
-head(nomenclature, 3)
+head(multi_nomenclature_it, 8)
 
-# French: Level 2
-nomenclature_fr <- get_nomenclature_one_level(
-  identifier='HCL_CH_ISCO_19_PROF', 
-  level_number=1, 
-  language='fr'
+
+### 3. Concrete example from Mr. van Nieuwkoop with Noga Data
+library(ggplot2)
+library(tidyverse)
+
+# Load the production account data for the agriculture divisions
+load("data/pk_agr.Rdata")
+pk_agr <- rename(pk_agr, Component = Komponent, Year = Jahr)
+head(pk_agr)
+
+# Load the descriptions of the NOGA divisions
+noga2 <- as_tibble(
+  get_codelist(identifier='CL_NOGA_DIVISION', language='fr')
 )
-head(nomenclature_fr, 5)
-
-
-
-### 3. Get a nomenclature of multiple levels ###
-# French
-multi_nomenclature_fr <- get_nomenclature_multiple_levels(
-  identifier='HCL_CH_ISCO_19_PROF', 
-  level_from=1, 
-  level_to=6, 
-  language='fr'
-)
-head(multi_nomenclature_fr, 10)
-
-
-
-### 4. Concrete example from Mr. van Nieuwkoop with Noga Data
-load("data/pkagg.Rdata")
-head(pk_agg$A88)
-
-noga2 <- as_tibble(get_codelist(identifier='CL_NOGA_DIVISION', language='it'))
-names(noga2) <- c('id', 'label', 'name')
+names(noga2) <- c("id", "label", "name")
 head(noga2)
 
-# Get the completely disaggregated production accounts
-#  and join them with the noga2 descriptions
-a88 <- pk_agg$A88 %>% 
-  left_join(noga2, by = c("Code" = "id")) 
+# Join the production account data with the noga2 descriptions
+pk <- pk_agr %>%
+  left_join(noga2, by = c("Code" = "id")) %>%
+  select(-name) %>%
+  relocate(label, .after = Code) %>%
+  rename(Department = label)
+head(pk)
 
-head(a88)
-
-# Filter and prepare data
-a88_filtered <- a88 %>% 
-  select(-Beschreibung, -name) %>% 
-  relocate(label, .after = Code) %>% 
-  rename(Department = label, Year = Jahr, Component = Komponent) %>% 
-  select(Code, Department, Component, Year, Nominal) %>% 
-  filter( Nominal > 0) %>% 
-  filter(!is.na(Department)) %>%        # keep 
-  filter(Code %in% c("01","02", "03")) # keep first 3 department
-
-# Plot the intermediate consumption (CI), the value added (VA), and the 
+# Plot the intermediate consumption (CI), the value added (VA), and the
 # production value (VP) for the section A (agriculture)
-ggplot(a88_filtered, aes(Year, Nominal, color = Component)) + 
-  geom_line() + 
+pk %>%
+  select(Code, Department, Component, Year, Nominal) %>%
+  filter(Nominal > 0 & !is.na(Department)) %>%
+  ggplot(aes(Year, Nominal, color = Component)) +
+  geom_line() +
   ylab("in Mio. CHF") +
   facet_wrap(~Department,  scales = "free")
+
+
+
+
+plot_agriculture <- function(pk_agr, language) {
+  # Load the descriptions of the NOGA divisions
+  noga2 <- as_tibble(
+    get_codelist(
+      identifier='CL_NOGA_DIVISION', 
+      language=language,
+      environment='ABN') # for the demo, only available within network
+  )
+  names(noga2) <- c("id", "label", "name")
+  
+  # Join the production account data with the noga2 descriptions
+  pk <- pk_agr %>%
+    left_join(noga2, by = c("Code" = "id")) %>%
+    select(-name) %>%
+    relocate(label, .after = Code) %>%
+    rename(Department = label)
+  
+  # Plot the intermediate consumption (CI), the value added (VA), and the
+  # production value (VP) for the section A (agriculture)
+  pk %>%
+    select(Code, Department, Component, Year, Nominal) %>%
+    filter(Nominal > 0 & !is.na(Department)) %>%
+    ggplot(aes(Year, Nominal, color = Component)) +
+    geom_line() +
+    ylab("in Mio. CHF") +
+    facet_wrap(~Department,  scales = "free")
+}
+
+plot_agriculture(pk_agr, language='fr')
+plot_agriculture(pk_agr, language='de')
+plot_agriculture(pk_agr, language='it')
+plot_agriculture(pk_agr, language='en')

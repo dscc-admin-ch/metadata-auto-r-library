@@ -18,6 +18,18 @@ then at the beginning of your R script, you will need to
 ```
 library("fso.metadata")
 ```
+Sometimes when you try to install a package, you get an error like this "ERROR: loading failed for 'i386' when using the `install_gitlab` function from `remotes`. Currently, if 32-bit and 64-bit versions of R are installed, it seems `devtools tries` to build for both of them. This yields a loading failed for 'i386' error. To force building the package for your currently running R version use the `INSTALL_opts` argument of `install_github`:
+```
+remotes::install_gitlab("DSCC/fso-metadata",  INSTALL_opts=c("--no-multiarch"))
+```
+Now you can install a function with 
+```
+install.packages64("fso-metada")
+```
+For more information, visit [Confluence](https://intranet.confluence.bfs.admin.ch/confluence/pages/viewpage.action?pageId=303270710).
+
+
+#### In case of ERROR: loading failed for 'i386'
 
 
 ## Functionnalities
